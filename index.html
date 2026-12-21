@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FORG: Open Modality Continual Learning under Domain Shift with Flow-Based Representation Alignment</title>
+  <meta name="description" content="FORG for Domain-shifted Open Modality Continual Learning (DOMCL), WACV 2027. Parinita Nema and Vinod K Kurmi, IISER Bhopal.">
+  <meta property="og:title" content="FORG: Open Modality Continual Learning under Domain Shift with Flow-Based Representation Alignment">
+  <meta property="og:description" content="FORG for Domain-shifted Open Modality Continual Learning (DOMCL), WACV 2027. Parinita Nema and Vinod K Kurmi, IISER Bhopal.">
+  <meta property="og:image" content="static/images/intro-new-dmcl.jpg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans', sans-serif; color: #222; }
+    .publication-title, .title { font-family: 'Google Sans', sans-serif; }
+    .publication-title { line-height: 1.25; }
+    .accent { color: #0f7b6c; }
+    .author-block { display: inline-block; margin: 0 .4rem; font-size: 1.15rem; }
+    .author-block a { color: #0f7b6c; }
+    .venue-tag { display:inline-block; margin-top:.6rem; padding:.25rem .9rem; border-radius:999px;
+                 background:#0f7b6c; color:#fff; font-weight:600; letter-spacing:.03em; }
+    .link-block a { margin: .3rem .2rem; }
+    .button.is-dark { background:#363636; }
+    .section-title { font-size: 1.8rem; margin-bottom: 1rem !important; }
+    .content p, .content li { font-size: 1.05rem; line-height: 1.7; text-align: justify; }
+    figure.fig img { width: 100%; border-radius: 8px; border: 1px solid #e6e6e6; }
+    figure.fig figcaption { font-size: .95rem; color: #555; margin-top: .5rem; text-align: center; }
+    .tldr { background:#f6f8fb; border-left: 5px solid #0f7b6c; padding: 1rem 1.25rem; border-radius: 6px; }
+    .cards .box { height: 100%; border-top: 4px solid #0f7b6c; }
+    .cards .box h4 { font-family:'Google Sans',sans-serif; font-weight:700; margin-bottom:.4rem; }
+    table.results { font-size: .95rem; }
+    table.results th, table.results td { text-align: center !important; vertical-align: middle !important; }
+    table.results td:first-child, table.results th:first-child { text-align: left !important; }
+    table.results tr.ours td { background: #e2f3f0; font-weight: 700; }
+    .second { text-decoration: underline; }
+    .stat { text-align:center; }
+    .stat .num { font-family:'Google Sans',sans-serif; font-size:2.2rem; font-weight:700; color:#0f7b6c; }
+    .stat .lbl { color:#555; }
+    pre.bib { background:#f5f5f5; border-radius:6px; font-size:.9rem; white-space: pre-wrap; }
+    .video-wrap { position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; }
+    .video-wrap iframe { position:absolute; top:0; left:0; width:100%; height:100%; }
+    footer.footer { padding: 2rem 1.5rem; background:#fafafa; }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-2 publication-title"><span class="accent">FORG</span>: Open Modality Continual Learning under Domain Shift with Flow-Based Representation Alignment</h1>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block"><a href="https://parinitanema.github.io/" target="_blank">Parinita Nema</a></span>
+        <span class="author-block"><a href="VINOD_HOMEPAGE_URL" target="_blank">Vinod K Kurmi</a></span>
+      </div>
+      <div class="is-size-6" style="margin-top:.4rem">
+        Department of Data Science and Engineering, Indian Institute of Science Education and Research Bhopal, India
+      </div>
+      <div class="is-size-6" style="color:#666">{parinita22, vinodkk}@iiserb.ac.in</div>
+      <span class="venue-tag">WACV 2027</span>
+
+      <div class="link-block" style="margin-top:1.4rem">
+        <!-- EDIT: replace each "#" with your real link. Delete a button you do not need. -->
+        <a href="PAPER_PDF_URL" target="_blank" class="button is-rounded is-dark"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a>
+        <a href="SUPP_URL" target="_blank" class="button is-rounded is-dark"><span class="icon"><i class="fas fa-file-lines"></i></span><span>Supplementary</span></a>
+        <a href="ARXIV_URL" target="_blank" class="button is-rounded is-dark"><span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a>
+        <a href="CODE_URL" target="_blank" class="button is-rounded is-dark"><span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a>
+        <a href="VIDEO_URL" target="_blank" class="button is-rounded is-dark"><span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span></a>
+        <a href="SLIDES_URL" target="_blank" class="button is-rounded is-dark"><span class="icon"><i class="fas fa-person-chalkboard"></i></span><span>Slides</span></a>
+        <a href="POSTER_URL" target="_blank" class="button is-rounded is-dark"><span class="icon"><i class="fas fa-image"></i></span><span>Poster</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container is-max-desktop">
+    <figure class="fig">
+      <img src="static/images/intro-new-dmcl.jpg" alt="FORG teaser figure">
+      <figcaption>Domain-shifted Open Modality Continual Learning (DOMCL): domains and available modalities change from task to task, and at test time the model can meet domain&ndash;modality configurations it never trained on.</figcaption>
+    </figure>
+    <div class="tldr" style="margin-top:1.5rem"><strong>TL;DR.</strong> Multimodal systems lose sensors and move to new environments. We define <b>DOMCL</b>, where each task brings a new domain and a subset of audio, video and optical flow, and propose <b>FORG</b>, which treats continual multimodal learning as transport of latent features toward class prototypes with one shared flow-matching vector field, without storing raw data.</div>
+  </div>
+</section>
+
+<section class="section" style="background:#fbfbfd">
+  <div class="container is-max-desktop">
+    <h2 class="title section-title has-text-centered">Abstract</h2>
+    
+    <div class="content">
+      <!-- EDIT: paste the abstract from your camera-ready paper here. -->
+      <p>Multimodal continual learning usually assumes that every task offers the same modalities and that the data distribution stays fixed. Real deployments break both assumptions. A wearable assistant may switch off video on low battery or the microphone for privacy, optical flow becomes unreliable in poor lighting, and a new user brings a new domain together with an unseen set of sensors. Similar gaps appear in hospitals, where a scan type may be missing, and in driving, where cameras and LiDAR degrade with weather.</p>
+      <p>We introduce <b>Domain-shifted Open Modality Continual Learning (DOMCL)</b>. Each task is a pair of a domain and the subset of modalities available in it, some domain&ndash;modality pairs never appear in training, and at test time the model may receive a new subset, a new domain, or both, with no stored data and no task identity. We propose <b>FORG</b> (Flow Oriented Representation Generalization), which treats continual multimodal learning as latent transport toward class-aware prototypes. A single prototype-conditioned flow-matching vector field is shared by all domains and modalities. A compact prototype bank is routed and transported through the same flow, so past knowledge is expressed in the current feature space without keeping raw samples. On EPIC-KITCHENS and HAC, FORG is best on every metric and improves open-modality accuracy by 7.06 and 6.81 points over the strongest baseline.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title section-title has-text-centered">Why DOMCL?</h2>
+    
+    <div class="content" style="margin-top:1.2rem">
+      <ul>
+        <li>Each task is a pair of a domain and the modalities available in it, a subset of audio (A), video (V) and optical flow (F).</li>
+        <li>Domains shift over time, and some domain&ndash;modality pairs never appear in training.</li>
+        <li>At test time the model meets configurations that may be <b>unseen</b>: a new subset of modalities, a new domain, or both.</li>
+        <li>No past data is stored, and no domain or task identity is given at inference.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" style="background:#fbfbfd">
+  <div class="container is-max-desktop">
+    <h2 class="title section-title has-text-centered">Method: FORG</h2>
+    <figure class="fig"><img src="static/images/forg_fig2.png" alt="Overview of FORG: (1) flow matching for universal transport, (2) dynamic routing and prototype synthesis."><figcaption>Overview of FORG: (1) flow matching for universal transport, (2) dynamic routing and prototype synthesis.</figcaption></figure><div class="columns cards is-multiline" style="margin-top:1rem"><div class="column"><div class="box"><h4>Flow Matching for Universal Transport</h4><p>Each modality has a frozen encoder and a projection to a shared 256-d space. A vector field learns to move a feature toward its class prototype in four Euler steps. One field is shared by all domains and modalities. Fusion uses only the modalities that are present; missing ones are not imputed.</p></div></div><div class="column"><div class="box"><h4>Dynamic Routing and Prototype Synthesis</h4><p>A prototype bank keeps one prototype per domain, modality and class (about 63 to 72 KiB in total, no raw samples). A router picks the most relevant stored prototypes, which are passed through the same flow and fused back into the current feature through a small gated adapter.</p></div></div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title section-title has-text-centered">Results</h2>
+    <div class="columns" style="margin-top:1.5rem"><div class="column stat"><div class="num">+7.06</div><div class="lbl">A<sub>OM</sub> on EPIC-KITCHENS</div></div><div class="column stat"><div class="num">+6.81</div><div class="lbl">A<sub>OM</sub> on HAC</div></div><div class="column stat"><div class="num">11</div><div class="lbl">baselines, same encoders</div></div><div class="column stat"><div class="num">&lt; 72 KiB</div><div class="lbl">memory, no raw data</div></div></div><div style="margin-top:1.5rem"><div class="table-container"><table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth results">
+<thead><tr><th colspan="1" rowspan="2">Method</th><th colspan="3" rowspan="1">EPIC-KITCHENS</th><th colspan="3" rowspan="1">HAC</th></tr><tr><th colspan="1" rowspan="1">A<sub>last</sub></th><th colspan="1" rowspan="1">Ā</th><th colspan="1" rowspan="1">A<sub>OM</sub></th><th colspan="1" rowspan="1">A<sub>last</sub></th><th colspan="1" rowspan="1">Ā</th><th colspan="1" rowspan="1">A<sub>OM</sub></th></tr></thead><tbody><tr><td>Fine-tuning</td><td>20.18</td><td>27.89</td><td>16.48</td><td>15.49</td><td>22.29</td><td>17.89</td></tr><tr><td>MoInCL</td><td>41.88</td><td>37.94</td><td>37.25</td><td>19.20</td><td>21.80</td><td>18.68</td></tr><tr><td>LUMI</td><td><span class="second">48.95</span></td><td>42.98</td><td><span class="second">41.02</span></td><td>29.59</td><td>21.11</td><td>18.21</td></tr><tr><td>EP-CAM</td><td>37.21</td><td>35.13</td><td>35.62</td><td>31.48</td><td>39.15</td><td>26.50</td></tr><tr><td>ModalPrompt</td><td>45.75</td><td>30.95</td><td>30.42</td><td>45.60</td><td>46.37</td><td>38.62</td></tr><tr><td>SimMMDG</td><td>38.56</td><td>38.24</td><td>25.98</td><td>40.94</td><td>40.68</td><td>34.38</td></tr><tr><td>RebQ</td><td>44.52</td><td>39.59</td><td>38.95</td><td>38.41</td><td>42.67</td><td>33.11</td></tr><tr><td>CMRF</td><td>47.57</td><td>42.66</td><td>38.83</td><td>46.13</td><td><span class="second">47.22</span></td><td><span class="second">43.58</span></td></tr><tr><td>DeLo</td><td>45.72</td><td>41.16</td><td>36.51</td><td>24.88</td><td>43.85</td><td>38.51</td></tr><tr><td>MERA</td><td>36.97</td><td>39.75</td><td>29.99</td><td><span class="second">46.32</span></td><td>26.45</td><td>30.14</td></tr><tr><td>CyIN</td><td>43.53</td><td><span class="second">47.90</span></td><td>31.94</td><td>40.46</td><td>46.31</td><td>40.60</td></tr><tr class="ours"><td>FORG (Ours)</td><td><b>57.21</b></td><td><b>56.75</b></td><td><b>48.08</b></td><td><b>60.34</b></td><td><b>58.95</b></td><td><b>50.39</b></td></tr></tbody></table></div>
+<p class="has-text-centered" style="color:#555;font-size:.95rem">Accuracy (%) under DOMCL, mean over 3 seeds. A<sub>OM</sub> is open-modality accuracy on withheld configurations. <b>Bold</b>: best, <u>underline</u>: second best. A<sub>seen</sub> and standard deviations are in the paper.</p></div>
+    <div class="content" style="margin-top:1rem"><p>Baselines that are strong on one dataset often do not transfer to the other (for example, LUMI reaches 41.0 open-modality accuracy on EPIC-KITCHENS but 18.2 on HAC). With full domain&ndash;modality coverage FORG is also best, at 61.14 and 63.56 last accuracy, so the gain does not come only from the open-modality protocol. Results on UESTC-MMEA (32 classes) are in the supplementary material.</p></div>
+  </div>
+</section>
+
+<section class="section" style="background:#fbfbfd">
+  <div class="container is-max-desktop">
+    <h2 class="title section-title has-text-centered">Ablation</h2>
+    
+    <div class="content" style="margin-top:1rem"><p>Removing transport or the flow-matching objective hurts most: stored prototypes help only when they are mapped through the learned flow. Unrestricted routing across domains and modalities works best, and slowly updated prototypes (&mu; = 0.9) transfer best.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title section-title has-text-centered">Video</h2>
+    
+    <!-- EDIT: paste your YouTube video id in place of YOUTUBE_ID, then remove the
+         <p> line below. If you have no video, delete this whole section. -->
+    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/YOUTUBE_ID" title="FORG video" frameborder="0" allowfullscreen></iframe></div>
+    <p class="has-text-centered" style="color:#999;margin-top:.5rem">Video coming soon.</p>
+
+  </div>
+</section>
+
+<section class="section" style="background:#fbfbfd">
+  <div class="container is-max-desktop">
+    <h2 class="title section-title has-text-centered">BibTeX</h2>
+    <pre class="bib"><code>@inproceedings{nema2027forg,
+  title     = {Open Modality Continual Learning under Domain Shift with
+               Flow-Based Representation Alignment},
+  author    = {Nema, Parinita and Kurmi, Vinod K},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on
+               Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</code></pre>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title section-title has-text-centered">Related Work from Our Group</h2>
+    <div class="content has-text-centered">
+      <!-- EDIT: point these to your other project pages, or delete this section. -->
+      <p style="text-align:center"><a href="GOFOR_PAGE_URL">GOFOR (BMVC)</a> &middot; <a href="../RACER/">RACER (WACV 2027)</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop has-text-centered">
+    <p>Contact: <a href="mailto:parinita22@iiserb.ac.in">parinita22@iiserb.ac.in</a> &middot;
+       <a href="https://parinitanema.github.io/">parinitanema.github.io</a></p>
+    <p style="color:#888;font-size:.85rem;margin-top:.4rem">Page layout adapted from the
+       <a href="https://github.com/nerfies/nerfies.github.io" target="_blank">Nerfies</a> project page template
+       (CC BY-SA 4.0).</p>
+  </div>
+</footer>
+</body>
+</html>
